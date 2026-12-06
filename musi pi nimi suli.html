@@ -156,13 +156,20 @@
 	let nimisuli
 	let jo
 	let kepeken = document.getElementById("nimi").value
+	let letters = "wetuiopasnmjkl".split("")
 
 	init()
 
 	const buttons = document.querySelectorAll('.out')
 	buttons.forEach((button) => {
-	  button.addEventListener('click', (e) => {send(event.target.textContent)})
+	    button.addEventListener('click', (e) => {send(event.target.textContent)})
 	})
+
+	document.addEventListener("keydown", (event) => {
+		if (letters.includes(event.key.toLowerCase())) {
+			send(event.key.toLowerCase())
+		}
+	});
 
 	function getRndInteger(min, max) {
 	  	return Math.floor(Math.random() * (max - min) ) + min;
@@ -210,8 +217,6 @@
 		document.getElementById("text").innerHTML = `nimi ${solutions.length} li suli ${cols}.`
 
 		nimisuli = solutions[getRndInteger(0,solutions.length)]
-
-		let letters = "wetuiopasnmjkl".split("")
 
 		for (let x of letters) {
 			document.getElementsByClassName(`key out ${x}`)[0].style.backgroundColor = ""
