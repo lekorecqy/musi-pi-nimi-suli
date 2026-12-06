@@ -169,6 +169,9 @@
 		if (letters.includes(event.key.toLowerCase())) {
 			send(event.key.toLowerCase())
 		}
+
+		if (event.key == "Backspace") {clearText()}
+		if (event.key == "Enter") {submitAns()}
 	});
 
 	function getRndInteger(min, max) {
@@ -248,14 +251,18 @@
  	}
 
 
-	document.getElementById("weka").onclick = () => {
+	document.getElementById("weka").onclick = clearText
+		
+	function clearText() {
 		wile = ""
 		for (let item of document.getElementsByClassName(`guess-${guess}`)) {
 			item.textContent = ""
 		}
 	}
 
-	document.getElementById("pana").onclick = () => {
+	document.getElementById("pana").onclick = submitAns
+		
+	function submitAns() {
 		if (!stop) {
 			if (wile.length == cols) {
 				if (allowed.includes(wile)) {
